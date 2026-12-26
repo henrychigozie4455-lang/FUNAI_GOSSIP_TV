@@ -1299,7 +1299,7 @@ document.getElementById("anonSend").addEventListener("click", function(){
   anonStatus("warn", "Sending…", "Dey send your anonymous gist to FUNAI GOSSIP TV.");
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
   var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
-  fetch("https://funaigossiptv.vercel.app/api/anon", {
+  fetch("/api/anon", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ message: v }),
@@ -1487,7 +1487,7 @@ document.getElementById("inboxLoad").addEventListener("click", function(){
   if (!key){ toast("Enter your inbox key first"); return; }
   inboxMsgs = []; inboxShowPage("msg");
   list.innerHTML = '<div class="empty"><b>Loading\u2026</b>Dey fetch anonymous messages.</div>';
-  fetch("https://funaigossiptv.vercel.app/api/anon", { headers: { "x-owner-key": key } })
+  fetch("/api/anon", { headers: { "x-owner-key": key } })
     .then(function(r){
       if (r.status === 401 || r.status === 403) throw new Error("badkey");
       if (!r.ok) throw new Error("http" + r.status);
