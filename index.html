@@ -529,7 +529,6 @@ body.anon-only .appbar,body.anon-only .bottomnav,body.anon-only .wa-float{displa
 .admin-only{display:none!important}
 body.admin-mode .admin-bar.admin-only{display:flex!important}
 body.admin-mode .menu-list .admin-only{display:flex!important}
-body.admin-mode #inboxBack{display:none!important}
 .admin-bar{flex:none;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;
   background:linear-gradient(140deg,rgba(225,6,0,.22),rgba(20,20,20,.94));
   border:1px solid rgba(255,43,31,.55);border-radius:18px;padding:13px 15px}
@@ -607,15 +606,9 @@ body.admin-mode #inboxBack{display:none!important}
 .menu-list .chev{flex:none;color:var(--faint);font-size:20px}
 .menu-list .danger svg{stroke:#ff6b61}
 
-/* ── inbox: cinematic screenshot card ── */
-.key-wrap{position:relative}
-.key-wrap input{padding-right:104px}
-.key-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;
-  background:var(--ash);color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 14px;
-  font-weight:700;font-size:13px;min-height:42px}
-.key-eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.key-eye .eye-off{display:none}.key-eye.showing .eye-on{display:none}.key-eye.showing .eye-off{display:block}
-.key-state{font-size:12.5px;color:var(--grey);margin-top:8px}.key-state b{color:var(--paper)}
+/* ── inbox: cinematic screenshot card (admin link only, no password) ── */
+#screen-inbox .col{height:100%;min-height:0}
+#inboxList .empty{margin:auto 0}
 #inboxList{flex:1;min-height:0;display:flex;flex-direction:column}
 .inbox-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .shot-card{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;
@@ -891,7 +884,7 @@ body.admin-mode #inboxBack{display:none!important}
       <p id="profileHandle">@funaigossiptv · passkey member</p>
     </div>
     <nav class="menu-list rise" aria-label="Profile menu">
-      <a href="#inbox"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+      <a href="#inbox" class="admin-only"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
         <span>FUNAI GOSSIP TV inbox<small>Anonymous messages wey land — screenshot-ready cards</small></span><span class="chev">›</span></a>
       <button type="button" class="admin-only" id="copyAdminLink"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
         <span>My private admin link<small>Full access, no passkey — no share am with anybody</small></span><span class="chev">›</span></button>
@@ -924,10 +917,10 @@ body.admin-mode #inboxBack{display:none!important}
 <section class="screen" id="screen-inbox" aria-label="FUNAI GOSSIP TV inbox">
   <div class="col">
     <div class="page-head rise"><p class="kicker">FUNAI GOSSIP TV only · Anonymous inbox</p><h2>Inbox</h2>
-      <p>Anonymous messages wey people send land here. One message per page — screenshot the card, post am.</p></div>
+      <p>Anonymous messages wey people send land here. One message per page — screenshot the card, post am. Tap <strong>Refresh inbox</strong> for new messages; you go stay for this page.</p></div>
     <div class="admin-bar admin-only rise" aria-label="Admin controls">
       <div><b>Admin <span>· full access</span></b>
-        <small>You enter through your private admin link — no passkey, no inbox key.</small></div>
+        <small>Your private admin link open am straight — no password.<span id="inboxUpdated"></span></small></div>
       <div class="admin-actions">
         <button type="button" id="adminRefresh">Refresh inbox</button>
         <button type="button" id="adminCopyAnon">Copy anonymous link</button>
@@ -935,46 +928,14 @@ body.admin-mode #inboxBack{display:none!important}
         <a href="#post">Post news</a>
       </div>
     </div>
-   <div class="subpages" id="inboxPages">
-    <div class="subpage on" id="inboxKeyPage" style="justify-content:center">
-    <div class="panel">
-      <p class="kicker">FUNAI GOSSIP TV only</p>
-      <h3>Open your inbox</h3>
-      <label for="ownerKey">Your password / inbox key</label>
-      <div class="key-wrap">
-        <input id="ownerKey" type="password" placeholder="Type your inbox key" autocomplete="current-password" autocapitalize="none" spellcheck="false">
-        <button class="key-eye" id="ownerKeyEye" type="button" aria-pressed="false" aria-label="Show password">
-          <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
-          <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3.3 3.7M6 8.2A16.9 16.9 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.7"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>
-          <span id="ownerKeyEyeText">Show</span>
-        </button>
-      </div>
-      <p class="key-state" id="ownerKeyState">Password hidden — tap <b>Show</b> to see wetin you dey type</p>
-      <div class="row-btns"><button class="btn" id="inboxLoad" type="button">Open my inbox</button></div>
-      <p class="note">Your key no dey save for this phone — na every time you go enter am. Messages go show one per page as cinematic screenshot cards.</p>
-    </div>
-    <div class="panel" style="margin-top:14px">
-      <p class="kicker">Your anonymous link</p>
-      <span class="url">https://funaigossiptv.ing.ng/#anonymous</span>
-      <p>Anybody wey tap am go straight to the anonymous box — no login. Write, send, message land for this inbox.</p>
-      <div class="row-btns">
-        <button class="btn" id="inboxAnonCopy" type="button">Copy anonymous link</button>
-        <button class="btn paper" id="inboxAnonShare" type="button">Share anonymous link</button>
-      </div>
-    </div>
-    </div>
-    <div class="subpage" id="inboxMsgPage">
     <div id="inboxList">
-      <div class="empty"><b>No message loaded</b>Enter your inbox key to see anonymous messages wey don land.</div>
+      <div class="empty"><b>Loading your inbox…</b>New anonymous messages go show here.</div>
     </div>
     <div class="pager" id="inboxPager">
       <button type="button" data-dir="-1">← Prev</button>
       <span class="mid"><span class="dots"></span><span class="count"></span></span>
       <button type="button" data-dir="1">Next →</button>
     </div>
-    <button class="login-link" id="inboxBack" type="button" style="background:none;border:0;width:100%">← <b>Back to inbox key</b></button>
-    </div>
-   </div>
   </div>
 </section>
 
@@ -1024,6 +985,10 @@ var localMsgs = [];   /* anonymous messages sent from this phone this visit */
 var lastAnonAt = 0;
 var adminInboxLoaded = false;
 var inboxOffline = false;
+var currentScreen = "login";
+var pendingInboxRef = null;
+var inboxFetching = false;
+var lastInboxFetchAt = 0;
 
 var toastEl = document.getElementById("toast"), toastTimer;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show");
@@ -1123,6 +1088,7 @@ document.getElementById("ticker").innerHTML = tickHtml + tickHtml;
 /* ── router: anonymous opens direct, everything else passkey ── */
 var APP_PAGES = ["feed","news","post","debate","giveaway","topfans","brands","profile","inbox","rules"];
 function showScreen(name){
+  currentScreen = name;
   document.querySelectorAll(".screen").forEach(function(s){
     s.classList.toggle("on", s.id === "screen-" + name);
     if (s.id === "screen-" + name) s.scrollTop = 0;
@@ -1139,44 +1105,93 @@ function showScreen(name){
     : name === "inbox" ? "FUNAI GOSSIP TV inbox"
     : "FUNAI GOSSIP TV — Illuminate, Educate, Entertain";
 }
+function adminHashFor(page, inboxRef){
+  var h = "admin-" + adminToken;
+  if (page && page !== "inbox") return h + "/" + page;
+  if (typeof inboxRef === "number") return h + "/inbox/" + inboxRef;
+  return h;
+}
+function replaceHash(h){ try { history.replaceState(null, "", "#" + h); } catch(e){} }
 function route(){
   var hash = location.hash.replace("#", "") || "login";
-  if (hash === "anonymous") hash = "anon";
-  /* private admin link (#admin-<secret token>): full access, no passkey,
-     straight to the inbox. Plain #admin alone grants nothing. */
+  /* Plain #admin grants nothing; the full private link opens the inbox
+     straight — no passkey, no password. */
   if (hash === "admin" || hash === "admin-inbox"){
-    if (session && session.admin){ showScreen("inbox"); loadInboxAsAdmin(false); return; }
+    if (session && session.admin){
+      pendingInboxRef = null;
+      replaceHash(adminHashFor("inbox"));
+      showScreen("inbox"); loadInboxAsAdmin({ nav: true }); return;
+    }
     showScreen("login");
-    toast("Use your full private admin link — or login with passkey");
+    toast("Use your full private admin link — inbox go open straight, no password");
     return;
   }
+  /* Private admin link: #admin-<secret token>, optionally /<page> or
+     /inbox/<message> so a browser refresh lands back on the same page. */
   if (hash.indexOf("admin-") === 0){
-    var token = hash.slice("admin-".length);
+    var parts = hash.slice("admin-".length).split("/");
+    var token = parts[0];
+    var page = parts[1] || "inbox";
+    if (page === "anonymous") page = "anon";
+    pendingInboxRef = (page === "inbox" && parts[2] && /^\d+$/.test(parts[2]))
+      ? Number(parts[2]) : null;
+    if (APP_PAGES.indexOf(page) === -1 && page !== "anon" && page.indexOf("post-") !== 0)
+      page = "inbox";
     verifyAdminToken(token).then(function(ok){
       if (location.hash.replace("#", "") !== hash) return;
       if (!ok){
+        pendingInboxRef = null;
         showScreen(session ? "feed" : "login");
         toast("Admin link no correct — check the full private link");
         return;
       }
       enterAdmin(token);
-      showScreen("inbox");
-      loadInboxAsAdmin(false);
+      if (page === "anon"){ showScreen("anon"); return; }
+      if (page.indexOf("post-") === 0){ showScreen("news"); highlightPost(page); return; }
+      showScreen(page);
+      if (page === "inbox") loadInboxAsAdmin({ nav: true });
     });
     return;
   }
-  /* anonymous link: sender interface only — no nav, no way into the app */
+  if (hash === "anonymous") hash = "anon";
+  /* Admin moving inside the app: keep the token in the address (without
+     reloading) so refreshing stays on this same page, inbox included. */
+  if (session && session.admin &&
+      (APP_PAGES.indexOf(hash) !== -1 || hash === "anon" || hash.indexOf("post-") === 0)){
+    pendingInboxRef = null;
+    replaceHash(adminHashFor(hash));
+    if (hash === "anon"){ showScreen("anon"); return; }
+    if (hash.indexOf("post-") === 0){ showScreen("news"); highlightPost(hash); return; }
+    showScreen(hash);
+    if (hash === "inbox") loadInboxAsAdmin({ nav: true });
+    return;
+  }
+  /* Anonymous link: sender interface only — no nav, no way into the app */
   if (hash === "anon"){ showScreen("anon"); return; }
-  if (hash === "login" || hash === ""){ showScreen(session ? "feed" : "login"); return; }
+  if (hash === "login" || hash === ""){
+    if (session && session.admin){ replaceHash(adminHashFor("feed")); showScreen("feed"); }
+    else showScreen(session ? "feed" : "login");
+    return;
+  }
+  /* No password page anymore: the inbox opens only through the admin link. */
+  if (hash === "inbox"){
+    intended = null;
+    showScreen(session ? "feed" : "login");
+    toast("Inbox dey open only through your private admin link — no password");
+    return;
+  }
   if (hash.indexOf("post-") === 0){
     if (!session){ intended = hash; showScreen("login"); toast("Login with passkey to read am"); return; }
     showScreen("news"); highlightPost(hash); return;
   }
-  if (APP_PAGES.indexOf(hash) === -1){ showScreen(session ? "feed" : "login"); return; }
+  if (APP_PAGES.indexOf(hash) === -1){
+    if (session && session.admin){ replaceHash(adminHashFor("feed")); showScreen("feed"); }
+    else showScreen(session ? "feed" : "login");
+    return;
+  }
   if (!session){ intended = hash; showScreen("login");
     toast("Passkey login first — anonymous page no need am"); return; }
   showScreen(hash);
-  if (hash === "inbox" && session.admin) loadInboxAsAdmin(false);
 }
 window.addEventListener("hashchange", route);
 
@@ -1231,7 +1246,7 @@ function enterAdmin(token){
   var exit = document.getElementById("anonExitLink");
   exit.href = "#inbox";
   exit.innerHTML = "Admin? <b>Back to your inbox →</b>";
-  toast("Admin mode — full access, no passkey");
+  toast("Admin mode — inbox open straight, no password");
 }
 document.getElementById("passkeyCreate").addEventListener("click", function(){
   var username = document.getElementById("username").value.trim().replace(/\s+/g, "").toLowerCase();
@@ -1267,9 +1282,10 @@ document.getElementById("logoutBtn").addEventListener("click", function(){
   var exit = document.getElementById("anonExitLink");
   exit.href = "#login";
   exit.innerHTML = "Member? <b>Login with passkey →</b>";
-  document.getElementById("ownerKey").value = "";
-  setOwnerKeyVisible(false);
-  inboxShowPage("key");
+  pendingInboxRef = null; lastInboxFetchAt = 0;
+  document.getElementById("inboxList").innerHTML =
+    '<div class="empty"><b>Loading your inbox…</b>New anonymous messages go show here.</div>';
+  setInboxUpdated("");
   location.hash = "login"; route();
   toast(wasAdmin ? "Admin logged out — use your private admin link to enter again"
                  : "Logged out — login with passkey to enter again");
@@ -1613,64 +1629,54 @@ function shareAnonLink(){
       .catch(function(){});
   } else copyText(ANON_LINK, "Anonymous link copied — paste am anywhere");
 }
-["anonLinkCopy", "copyAnonLink2", "inboxAnonCopy"].forEach(function(id){
+["anonLinkCopy", "copyAnonLink2"].forEach(function(id){
   var el = document.getElementById(id);
   if (el) el.addEventListener("click", function(){
     copyText(ANON_LINK, "Anonymous link copied — share am anywhere"); });
 });
-["anonLinkShare", "inboxAnonShare"].forEach(function(id){
+["anonLinkShare"].forEach(function(id){
   var el = document.getElementById(id);
   if (el) el.addEventListener("click", shareAnonLink);
 });
 
-/* ── inbox ── */
-function setOwnerKeyVisible(show){
-  var input = document.getElementById("ownerKey");
-  var eye = document.getElementById("ownerKeyEye");
-  input.type = show ? "text" : "password";
-  eye.classList.toggle("showing", show);
-  eye.setAttribute("aria-pressed", show ? "true" : "false");
-  eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
-  document.getElementById("ownerKeyEyeText").textContent = show ? "Hide" : "Show";
-  document.getElementById("ownerKeyState").innerHTML = show
-    ? "Password <b>visible</b> — you fit see wetin you dey type. Tap <b>Hide</b> to cover am."
-    : "Password hidden — tap <b>Show</b> to see wetin you dey type";
-}
-document.getElementById("ownerKeyEye").addEventListener("click", function(){
-  var input = document.getElementById("ownerKey");
-  setOwnerKeyVisible(input.type === "password");
-  input.focus();
-  try { input.setSelectionRange(input.value.length, input.value.length); } catch(e){}
-});
-document.getElementById("ownerKey").addEventListener("keydown", function(e){
-  if (e.key === "Enter"){ e.preventDefault(); document.getElementById("inboxLoad").click(); }
-});
+/* ── inbox: admin link only, no password. Refresh loads new anonymous
+   messages in place — it never sends you back home. ── */
 var inboxMsgs = [];
-function inboxShowPage(which){
-  document.getElementById("inboxKeyPage").classList.toggle("on", which === "key");
-  document.getElementById("inboxMsgPage").classList.toggle("on", which === "msg");
+function msgKey(m){
+  return ((m && m.createdAt) || "") + "|" +
+    (typeof m === "string" ? m : ((m && m.message) || ""));
+}
+function setInboxUpdated(text){
+  var el = document.getElementById("inboxUpdated");
+  if (el) el.textContent = text;
 }
 var perf = '<span class="shot-perf left" aria-hidden="true">' + "<i></i>".repeat(12) + "</span>" +
            '<span class="shot-perf right" aria-hidden="true">' + "<i></i>".repeat(12) + "</span>";
 var inboxPager = makePager("inboxPager", "Message",
   function(){ return inboxMsgs.length; },
   function(i){
+    /* Keep the address on this exact message, so a browser refresh
+       returns to the same page of the inbox. */
+    if (session && session.admin && currentScreen === "inbox" && inboxMsgs.length){
+      var stamp = inboxMsgs[i] && inboxMsgs[i].createdAt
+        ? Date.parse(inboxMsgs[i].createdAt) : NaN;
+      replaceHash(adminHashFor("inbox", isNaN(stamp) ? i : stamp));
+    }
     var list = document.getElementById("inboxList");
     var m = inboxMsgs[i];
     if (!m){
       list.innerHTML = '<div class="empty"><b>' + (inboxOffline ? "Inbox never connect yet" : "Inbox empty") + '</b>' +
         (inboxOffline
-          ? "Anonymous messages from other phones never fit load for this copy yet. Share the anonymous link, and refresh here when the live inbox connect."
-          : "No anonymous message don land yet. Share the anonymous link make gist start to flow.") +
+          ? "Anonymous messages from other phones never fit load for this copy yet. Share the anonymous link, then tap Refresh inbox — you go stay for this page."
+          : "No anonymous message don land yet. Share the anonymous link make gist start to flow, then tap Refresh inbox.") +
         '<span class="url">https://funaigossiptv.ing.ng/#anonymous</span>' +
         '<button class="btn" type="button" id="emptyAnonCopy" style="margin-top:16px">Copy anonymous link</button>' +
-        (session && session.admin
-          ? '<button class="btn ghost" type="button" id="emptyAdminRefresh" style="margin-top:10px">Refresh inbox</button>' : "") +
+        '<button class="btn ghost" type="button" id="emptyAdminRefresh" style="margin-top:10px">Refresh inbox</button>' +
         '</div>';
       document.getElementById("emptyAnonCopy").addEventListener("click", function(){
         copyText(ANON_LINK, "Anonymous link copied — paste am anywhere"); });
-      var refreshBtn = document.getElementById("emptyAdminRefresh");
-      if (refreshBtn) refreshBtn.addEventListener("click", function(){ loadInboxAsAdmin(true); });
+      document.getElementById("emptyAdminRefresh").addEventListener("click", function(){
+        loadInboxAsAdmin({ manual: true }); });
       return;
     }
     var text = typeof m === "string" ? m : (m.message || "");
@@ -1712,58 +1718,133 @@ var inboxPager = makePager("inboxPager", "Message",
     list.appendChild(el);
   });
 swipe(document.getElementById("inboxList"), inboxPager);
-document.getElementById("inboxBack").addEventListener("click", function(){ inboxShowPage("key"); });
-function fetchInbox(headers, asAdmin){
+
+/* Fetch fresh anonymous messages without leaving the inbox.
+   - manual Refresh: jump to the newest message and report new ones
+   - browser refresh / direct link: return to the same message page
+   - auto refresh: stay on the message you are reading, announce new ones
+   A failed refresh keeps the messages already on screen. */
+function fetchInbox(opts){
+  opts = opts || {};
+  if (inboxFetching){
+    if (opts.manual) toast("Dey refresh your inbox…");
+    return;
+  }
+  inboxFetching = true;
+  var targetPending = pendingInboxRef;
+  pendingInboxRef = null;
+  var prevIndex = inboxPager.index;
+  var prevKey = inboxMsgs[prevIndex] ? msgKey(inboxMsgs[prevIndex]) : null;
+  var prevKeys = {};
+  inboxMsgs.forEach(function(m){ prevKeys[msgKey(m)] = true; });
+  var hadLoaded = adminInboxLoaded;
   var list = document.getElementById("inboxList");
-  inboxShowPage("msg");
-  list.innerHTML = '<div class="empty"><b>Loading…</b>Dey fetch anonymous messages.</div>';
-  fetch("https://funai-gossip-tv.netlify.app/api/anon", { headers: headers })
-    .then(function(r){
-      if ((r.status === 401 || r.status === 403) && !asAdmin) throw new Error("badkey");
-      if (!r.ok) throw new Error("http" + r.status);
-      return r.json();
-    })
-    .then(function(data){
-      inboxOffline = false;
-      inboxMsgs = ((data && data.messages) || []).concat(localMsgs);
-      inboxPager.go(0);
-      toast(inboxMsgs.length ? inboxMsgs.length + " anonymous message" + (inboxMsgs.length === 1 ? "" : "s") + " — one per page" : "Inbox empty for now");
-    })
-    .catch(function(e){
-      if (e && e.message === "badkey"){
-        inboxOffline = false;
-        inboxMsgs = [];
-        list.innerHTML = '<div class="empty"><b>Inbox key no correct</b>Check the key and try again.</div>';
-        toast("Inbox key no correct");
-        return;
-      }
+  if (!inboxMsgs.length)
+    list.innerHTML = '<div class="empty"><b>Loading your inbox…</b>Dey fetch anonymous messages.</div>';
+  var btn = document.getElementById("adminRefresh");
+  if (btn){ btn.disabled = true; btn.textContent = "Refreshing…"; }
+  fetch("https://funai-gossip-tv.netlify.app/api/anon", {
+    headers: { "x-owner-key": adminToken || "" },
+    cache: "no-store"
+  }).then(function(r){
+    if (!r.ok) throw new Error("http" + r.status);
+    return r.json();
+  }).then(function(data){
+    inboxOffline = false;
+    adminInboxLoaded = true;
+    lastInboxFetchAt = Date.now();
+    var fresh = ((data && data.messages) || []).concat(localMsgs);
+    var newCount = 0;
+    if (hadLoaded) fresh.forEach(function(m){
+      if (!prevKeys[msgKey(m)]) newCount++;
+    });
+    inboxMsgs = fresh;
+    var idx = 0;
+    if (opts.manual) idx = 0;
+    else if (targetPending !== null && targetPending > 100000000000){
+      /* Address carries the message timestamp: land back on that exact
+         message even if newer ones arrived while refreshing. */
+      var byStamp = -1;
+      inboxMsgs.forEach(function(m, k){
+        if (byStamp === -1 && m && m.createdAt &&
+            Date.parse(m.createdAt) === targetPending) byStamp = k;
+      });
+      idx = byStamp >= 0 ? byStamp : 0;
+    }
+    else if (targetPending !== null)
+      idx = Math.min(targetPending, Math.max(inboxMsgs.length - 1, 0));
+    else if (prevKey){
+      var found = -1;
+      inboxMsgs.forEach(function(m, k){
+        if (found === -1 && msgKey(m) === prevKey) found = k;
+      });
+      idx = found >= 0 ? found : Math.min(prevIndex, Math.max(inboxMsgs.length - 1, 0));
+    }
+    inboxPager.go(idx);
+    setInboxUpdated(" · Updated " + new Date().toLocaleTimeString("en-GB",
+      { hour: "numeric", minute: "2-digit", hour12: true }) +
+      (inboxMsgs.length
+        ? " · " + inboxMsgs.length + " message" + (inboxMsgs.length === 1 ? "" : "s")
+        : ""));
+    if (opts.manual)
+      toast(newCount
+        ? newCount + " new anonymous message" + (newCount === 1 ? "" : "s") + " — na the newest be this"
+        : inboxMsgs.length ? "Inbox refreshed — no new message yet"
+                           : "Inbox refreshed — empty for now");
+    else if (newCount)
+      toast(newCount + " new anonymous message" + (newCount === 1 ? "" : "s") +
+        " don land — tap Refresh inbox to see the newest");
+    else if (!hadLoaded)
+      toast(inboxMsgs.length
+        ? inboxMsgs.length + " anonymous message" + (inboxMsgs.length === 1 ? "" : "s") + " — one per page"
+        : "Inbox empty for now");
+  }).catch(function(){
+    lastInboxFetchAt = Date.now();
+    setInboxUpdated(" · Refresh no connect");
+    if (inboxMsgs.length){
+      inboxPager.go(Math.min(prevIndex, inboxMsgs.length - 1));
+      if (opts.manual || !hadLoaded)
+        toast("Refresh no connect — your messages still dey here, try again");
+    } else {
       inboxOffline = true;
       inboxMsgs = localMsgs.slice();
       inboxPager.go(0);
-      toast(inboxMsgs.length
-        ? "Showing gist sent from this phone — live inbox never connect yet"
-        : "Live inbox never connect yet");
-    });
+      if (opts.manual || !hadLoaded)
+        toast(inboxMsgs.length
+          ? "Showing gist sent from this phone — live inbox never connect yet"
+          : "Live inbox never connect yet — tap Refresh inbox to try again");
+    }
+  }).then(function(){
+    inboxFetching = false;
+    if (btn){ btn.disabled = false; btn.textContent = "Refresh inbox"; }
+  });
 }
-/* Admin: inbox opens straight, no passkey and no inbox key to type. */
-function loadInboxAsAdmin(force){
+/* Admin: inbox opens straight from the private link — no password to type. */
+function loadInboxAsAdmin(opts){
   if (!session || !session.admin) return;
-  if (adminInboxLoaded && !force){ inboxShowPage("msg"); return; }
-  adminInboxLoaded = true;
-  fetchInbox({ "x-owner-key": adminToken || "" }, true);
+  fetchInbox(opts || {});
 }
-document.getElementById("inboxLoad").addEventListener("click", function(){
-  if (session && session.admin){ loadInboxAsAdmin(true); return; }
-  var key = document.getElementById("ownerKey").value.trim();
-  if (!key){ toast("Enter your inbox key first"); document.getElementById("ownerKey").focus(); return; }
-  fetchInbox({ "x-owner-key": key }, false);
-});
-document.getElementById("adminRefresh").addEventListener("click", function(){ loadInboxAsAdmin(true); });
+document.getElementById("adminRefresh").addEventListener("click", function(){
+  loadInboxAsAdmin({ manual: true }); });
 document.getElementById("adminCopyAnon").addEventListener("click", function(){
   copyText(ANON_LINK, "Anonymous link copied — share am anywhere"); });
 document.getElementById("copyAdminLink").addEventListener("click", function(){
   if (!adminToken){ toast("Open your private admin link first"); return; }
   copyText(SITE + "#admin-" + adminToken, "Admin link copied — keep am private, no share am"); });
+
+/* New anonymous messages also arrive on their own while you stay in the
+   inbox: check every 20 seconds, and whenever you return to the tab. */
+function autoRefreshInbox(){
+  if (!session || !session.admin || currentScreen !== "inbox") return;
+  if (document.visibilityState === "hidden") return;
+  if (Date.now() - lastInboxFetchAt < 5000) return;
+  loadInboxAsAdmin({ auto: true });
+}
+setInterval(autoRefreshInbox, 20000);
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "visible") autoRefreshInbox();
+});
+window.addEventListener("focus", autoRefreshInbox);
 
 /* ── debate poll ── */
 document.querySelectorAll(".poll-opt").forEach(function(opt){
